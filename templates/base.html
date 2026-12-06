@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Global Olympic Sports Performance{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
+      Global Olympic Sports Performance
+    </a>
+    <nav>
+      <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' }}">Home</a>
+      {% for k, p in nav.items() %}
+        <a href="{{ url_for('view', key=k) }}" class="{{ 'active' if request.view_args and request.view_args.get('key') == k }}">{{ p.title.replace(' Dashboard', '') }}</a>
+      {% endfor %}
+      <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">About</a>
+    </nav>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer>
+    Built with Tableau Public and Flask · Data: Olympic Games 1992-2026 (sample dataset)
+  </footer>
+</body>
+</html>

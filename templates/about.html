@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}About · Olympic Performance{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>About this project</h2>
+  <p>This project analyses Olympic Games performance from 1992 to 2026. The data was prepared and connected in
+     Tableau Public using relationships between four CSV files, then visualised in 8 charts, 2 dashboards and a story.
+     This Flask website embeds those dashboards and the story.</p>
+
+  <h3>Project parts</h3>
+  <ul>
+    <li><b>Data collection:</b> 4 CSV files connected in Tableau using <code>noc_code</code> and <code>year</code> as join keys.</li>
+    <li><b>Visualizations (8):</b> world map, medal trend line, average medals by sport, top 10 countries,
+        investment vs medals bubbles, efficiency by region pie, medals by host country, medals by region pie.</li>
+    <li><b>Filters (5):</b> Year, Sport Category, Country, Region, Host Country.</li>
+    <li><b>Calculated field:</b> Gold Percentage = SUM(Total Gold) / SUM(Total Medals) * 100.</li>
+    <li><b>Web integration:</b> Flask app (this site) with the Tableau Public embed.</li>
+  </ul>
+
+  <h3>Data files</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>File</th><th>Rows</th><th>Columns</th></tr></thead>
+      <tbody>
+      {% for d in datasets %}
+        <tr><td>{{ d.name }}</td><td>{{ d.rows }}</td><td>{{ d.cols }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Author: Shivani Singhal</p>
+</section>
+{% endblock %}

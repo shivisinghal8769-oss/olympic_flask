@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Global Olympic Sports Performance Analysis</h1>
+  <p>Explore 34 years of Olympic medals (1992-2026) across 60 countries, 7 regions and every sport category.
+     Use the filters inside each dashboard to slice the data.</p>
+  <div class="cta">
+    <a class="btn" href="{{ url_for('view', key='dashboard1') }}">Open Dashboard 1</a>
+    <a class="btn ghost" href="{{ url_for('view', key='dashboard2') }}">Open Dashboard 2</a>
+    <a class="btn ghost" href="{{ url_for('view', key='story') }}">Read the Story</a>
+  </div>
+</section>
+
+<section class="cards">
+  {% for k, p in nav.items() %}
+  <a class="card" href="{{ url_for('view', key=k) }}">
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.subtitle }}</p>
+    {% if p.filters %}<small>Filters: {{ p.filters | join(', ') }}</small>{% endif %}
+  </a>
+  {% endfor %}
+</section>
+
+<section class="panel">
+  <h2>Data used</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>File</th><th>Rows</th><th>Columns</th><th>What it holds</th></tr></thead>
+      <tbody>
+      {% for d in datasets %}
+        <tr><td>{{ d.name }}</td><td>{{ d.rows }}</td><td>{{ d.cols }}</td><td>{{ d.about }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

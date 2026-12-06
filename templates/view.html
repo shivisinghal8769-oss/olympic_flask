@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · Olympic Performance{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>{{ page.title }}</h2>
+  <p class="muted">{{ page.subtitle }}</p>
+  {% if page.filters %}
+    <p class="muted">Use the filters on the right of the dashboard: <b>{{ page.filters | join(', ') }}</b>.</p>
+  {% endif %}
+
+  <div class="embed">
+    <iframe src="{{ embed_url(page.view) }}" title="{{ page.title }}" loading="lazy" allowfullscreen></iframe>
+  </div>
+
+  <p class="muted small">
+    If the dashboard does not appear, open it directly on
+    <a href="https://public.tableau.com/app/profile/shivani.singhal4184/viz/{{ page.view }}" target="_blank" rel="noopener">Tableau Public</a>.
+  </p>
+</section>
+{% endblock %}
